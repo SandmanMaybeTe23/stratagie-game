@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bdjux5k5hio7w"]
+
+[ext_resource type="Script" uid="uid://bqt1vwq8elgcs" path="res://Script/game_manger.gd" id="1_3wvmu"]
+[ext_resource type="PackedScene" uid="uid://dfib5od5k6egu" path="res://Scenes/Army.tscn" id="2_dbdbj"]
+
+[node name="GameManger" type="Node" unique_id=2105461552]
+script = ExtResource("1_3wvmu")
+PlayerArmy = ExtResource("2_dbdbj")

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dfib5od5k6egu"]
+
+[ext_resource type="Script" uid="uid://drvhtwy2lj3ls" path="res://Script/Army.gd" id="1_s8m77"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_hm2y0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hm2y0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jaf40"]
+radius = 94.08507
+
+[node name="ArmyBody2D" type="CharacterBody2D" unique_id=1677009440]
+position = Vector2(1, 0)
+input_pickable = true
+script = ExtResource("1_s8m77")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=678507699]
+position = Vector2(1.1920929e-07, -0.50000095)
+scale = Vector2(20, 21)
+texture = SubResource("CanvasTexture_hm2y0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=976408209]
+shape = SubResource("CircleShape2D_hm2y0")
+
+[node name="Timer" type="Timer" parent="." unique_id=2119276902]
+wait_time = 3.0
+
+[node name="BattleRange" type="Area2D" parent="." unique_id=1992600494]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BattleRange" unique_id=2009527509]
+shape = SubResource("CircleShape2D_jaf40")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="BattleRange" to="." method="_on_battle_range_body_entered"]
+[connection signal="body_exited" from="BattleRange" to="." method="_on_battle_range_body_exited"]
